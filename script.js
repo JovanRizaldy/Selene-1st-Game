@@ -124,7 +124,7 @@ function moveTile(index) {
             alert(
                 "Omedettoooo!!!!\n\n" +
                 "Ternyata bojoku pinter ehek ❤️\n" +
-                "Keren bangettttt bisa kelarin dalam " + moves +
+                "Keren bangettttt bojoku bisa kelarin dalam " + moves +
                 " gerakan dan " + formatTime(seconds) + "!!!!!🔥"
             );
         }, 200);
@@ -228,7 +228,7 @@ function checkWin() {
 
 // Preview button
 previewButton.addEventListener("click", () => {
-    alert("IHHHHHHH GABOLEH CAPEK, AKU LAMALOH BIKINNYA 😭");
+    alert("IHHHHHHH GABOLEH CAPEK, LAMALOH AKU BIKINNYA 😭");
 });
 
 // Shuffle button
