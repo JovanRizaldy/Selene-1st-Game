@@ -14,6 +14,15 @@ let moves = 0;
 let seconds = 0;
 let timerInterval = null;
 let gameStarted = false;
+// Animation settings
+const ANIMATION_DURATION = 220;
+
+// Animation state
+let isAnimating = false;
+
+// Store existing puzzle elements
+const tileElements = new Map();
+let emptyElement = null;
 
 // HTML elements
 const board = document.getElementById("puzzle-board");
@@ -27,47 +36,117 @@ function createSolvedPuzzle() {
     tiles = [1, 2, 3, 4, 5, 6, 7, 8, EMPTY];
 }
 
+// Create individual puzzle tile
+function createTileElement(tile) {
+    const button = document.createElement("button");
 
-// Render puzzle tiles using girlfriend's photo
+    button.classList.add("puzzle-tile");
 
-// Render puzzle tiles with smooth movement
-function renderBoard() {
-    board.innerHTML = "";
+    button.style.backgroundImage =
+        `url("${PUZZLE_IMAGE}")`;
 
-    tiles.forEach((tile, index) => {
-        const button = document.createElement("button");
+    button.style.backgroundSize = "300% 300%";
 
-        button.classList.add("puzzle-tile");
+    const originalIndex = tile - 1;
 
-        if (tile === EMPTY) {
-            button.classList.add("empty");
-        } else {
-            button.style.backgroundImage =
-                `url("${PUZZLE_IMAGE}")`;
+    const row = Math.floor(originalIndex / SIZE);
+    const col = originalIndex % SIZE;
 
-            button.style.backgroundSize = "300% 300%";
+    button.style.backgroundPosition =
+        `${col * 50}% ${row * 50}%`;
 
-            const originalIndex = tile - 1;
-            const row = Math.floor(originalIndex / SIZE);
-            const col = originalIndex % SIZE;
+    button.setAttribute(
+        "aria-label",
+        `Puzzle piece ${tile}`
+    );
 
-            button.style.backgroundPosition =
-                `${col * 50}% ${row * 50}%`;
-
-            button.setAttribute(
-                "aria-label",
-                `Puzzle piece ${tile}`
-            );
-
-            button.addEventListener("click", () => {
-                moveTile(index);
-            });
-        }
-
-        board.appendChild(button);
+    button.addEventListener("click", () => {
+        const currentIndex = tiles.indexOf(tile);
+        moveTile(currentIndex);
     });
+
+    return button;
 }
 
+
+// Render puzzle with natural sliding animation
+function renderBoard(animate = false) {
+
+    const previousPositions = new Map();
+
+    // Remember old tile positions
+    if (animate) {
+        tileElements.forEach((element, tile) => {
+            previousPositions.set(
+                tile,
+                element.getBoundingClientRect()
+            );
+        });
+    }
+
+    // Create empty space
+    if (!emptyElement) {
+        emptyElement = document.createElement("div");
+        emptyElement.classList.add("puzzle-tile", "empty");
+    }
+
+    // Create each tile only once
+    tiles.forEach(tile => {
+        if (tile === EMPTY) return;
+
+        if (!tileElements.has(tile)) {
+            tileElements.set(
+                tile,
+                createTileElement(tile)
+            );
+        }
+    });
+
+    // Update tile positions
+    tiles.forEach((tile, index) => {
+
+        const row = Math.floor(index / SIZE);
+        const col = index % SIZE;
+
+        const element = tile === EMPTY
+            ? emptyElement
+            : tileElements.get(tile);
+
+        element.style.gridColumn = String(col + 1);
+        element.style.gridRow = String(row + 1);
+
+        board.appendChild(element);
+    });
+
+    if (!animate) return;
+
+    // Animate tiles from their previous positions
+    tileElements.forEach((element, tile) => {
+
+        const oldPosition = previousPositions.get(tile);
+
+        if (!oldPosition) return;
+
+        const newPosition = element.getBoundingClientRect();
+
+        const deltaX = oldPosition.left - newPosition.left;
+        const deltaY = oldPosition.top - newPosition.top;
+
+        if (deltaX === 0 && deltaY === 0) return;
+
+        element.style.transition = "none";
+
+        element.style.transform =
+            `translate(${deltaX}px, ${deltaY}px)`;
+
+        element.getBoundingClientRect();
+
+        requestAnimationFrame(() => {
+            element.style.transition = "";
+            element.style.transform = "";
+        });
+    });
+}
 
 // Find empty tile
 function findEmptyTile() {
@@ -88,19 +167,48 @@ function isAdjacent(index1, index2) {
     return rowDistance + colDistance === 1;
 }
 
-
-// Move a tile
+// Move a tile with natural animation
 function moveTile(index) {
+
+    if (isAnimating) return;
+
     const emptyIndex = findEmptyTile();
 
-    if (!isAdjacent(index, emptyIndex)) {
-        return;
-    }
+    if (!isAdjacent(index, emptyIndex)) return;
 
     if (!gameStarted) {
         startTimer();
         gameStarted = true;
     }
+
+    // Swap tiles
+    [tiles[index], tiles[emptyIndex]] =
+        [tiles[emptyIndex], tiles[index]];
+
+    moves++;
+
+    updateMoves();
+
+    // Start animation
+    isAnimating = true;
+
+    renderBoard(true);
+
+    // Finish animation
+    setTimeout(() => {
+
+        isAnimating = false;
+
+        if (checkWin()) {
+            stopTimer();
+
+            // Keep your existing personalized
+            // victory message here!
+            showWinMessage();
+        }
+
+    }, ANIMATION_DURATION + 30);
+}
 
     // Swap tiles
     [tiles[index], tiles[emptyIndex]] =
