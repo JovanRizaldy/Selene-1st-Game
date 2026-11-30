@@ -101,6 +101,8 @@ body {
     font-size: 0;
     cursor: pointer;
     touch-action: manipulation;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+will-change: transform;
 
     /* Smooth movement */
     transition:
