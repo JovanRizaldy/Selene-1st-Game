@@ -83,16 +83,16 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    gap: 5px;
-    background: #f8b5cb;
-    padding: 5px;
+    gap: 0;
+    background: #ffeaf1;
+    padding: 0;
     border-radius: 18px;
     overflow: hidden;
 }
 
 .puzzle-tile {
     border: none;
-    border-radius: 10px;
+    border-radius: 0px;
     background-color: #f9c5d6;
     background-repeat: no-repeat;
     background-size: 300% 300%;
