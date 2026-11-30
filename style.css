@@ -90,26 +90,33 @@ body {
     overflow: hidden;
 }
 
+
 .puzzle-tile {
     border: none;
-    border-radius: 0px;
+    border-radius: 0;
     background-color: #f9c5d6;
     background-repeat: no-repeat;
     background-size: 300% 300%;
     color: transparent;
     font-size: 0;
     cursor: pointer;
-    transition: transform 0.15s ease;
     touch-action: manipulation;
+
+    /* Smooth movement */
+    transition:
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
+    will-change: transform;
 }
 
 .puzzle-tile:active {
-    transform: scale(0.94);
+    opacity: 0.85;
 }
 
 .puzzle-tile.empty {
     background: #ffeaf1;
     cursor: default;
+    transition: none;
 }
 
 /* Buttons */
