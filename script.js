@@ -29,6 +29,8 @@ function createSolvedPuzzle() {
 
 
 // Render puzzle tiles using girlfriend's photo
+
+// Render puzzle tiles with smooth movement
 function renderBoard() {
     board.innerHTML = "";
 
@@ -39,21 +41,13 @@ function renderBoard() {
 
         if (tile === EMPTY) {
             button.classList.add("empty");
-            button.textContent = "";
         } else {
-            // Hide numbers
-            button.textContent = "";
-
-            // Set photo as tile background
             button.style.backgroundImage =
                 `url("${PUZZLE_IMAGE}")`;
 
             button.style.backgroundSize = "300% 300%";
-            button.style.backgroundRepeat = "no-repeat";
 
-            // Calculate original image position
             const originalIndex = tile - 1;
-
             const row = Math.floor(originalIndex / SIZE);
             const col = originalIndex % SIZE;
 
@@ -74,6 +68,7 @@ function renderBoard() {
     });
 }
 
+
 // Find empty tile
 function findEmptyTile() {
     return tiles.indexOf(EMPTY);
@@ -93,6 +88,7 @@ function isAdjacent(index1, index2) {
     return rowDistance + colDistance === 1;
 }
 
+
 // Move a tile
 function moveTile(index) {
     const emptyIndex = findEmptyTile();
@@ -101,7 +97,6 @@ function moveTile(index) {
         return;
     }
 
-    // Start timer on first move
     if (!gameStarted) {
         startTimer();
         gameStarted = true;
@@ -114,6 +109,8 @@ function moveTile(index) {
     moves++;
 
     updateMoves();
+
+    // Render updated board
     renderBoard();
 
     // Check if puzzle is solved
@@ -127,7 +124,7 @@ function moveTile(index) {
                 "Keren bangettttt honey bisa kelarin dalam " + moves +
                 " gerakan dan " + formatTime(seconds) + "!!!!!🔥"
             );
-        }, 200);
+        }, 250);
     }
 }
 
