@@ -94,11 +94,13 @@ body {
     border: none;
     border-radius: 10px;
     background-color: #f9c5d6;
-    color: white;
-    font-size: 28px;
-    font-weight: bold;
+    background-repeat: no-repeat;
+    background-size: 300% 300%;
+    color: transparent;
+    font-size: 0;
     cursor: pointer;
     transition: transform 0.15s ease;
+    touch-action: manipulation;
 }
 
 .puzzle-tile:active {
