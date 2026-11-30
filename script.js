@@ -5,6 +5,9 @@
 const SIZE = 3;
 const EMPTY = 0;
 
+// Default girlfriend photo
+const PUZZLE_IMAGE = "assets/pz-selene-1.jpeg";
+
 // Game state
 let tiles = [];
 let moves = 0;
@@ -24,7 +27,8 @@ function createSolvedPuzzle() {
     tiles = [1, 2, 3, 4, 5, 6, 7, 8, EMPTY];
 }
 
-// Render puzzle tiles
+
+// Render puzzle tiles using girlfriend's photo
 function renderBoard() {
     board.innerHTML = "";
 
@@ -37,9 +41,33 @@ function renderBoard() {
             button.classList.add("empty");
             button.textContent = "";
         } else {
-            button.textContent = tile;
-            button.setAttribute("aria-label", `Tile ${tile}`);
-            button.addEventListener("click", () => moveTile(index));
+            // Hide numbers
+            button.textContent = "";
+
+            // Set photo as tile background
+            button.style.backgroundImage =
+                `url("${PUZZLE_IMAGE}")`;
+
+            button.style.backgroundSize = "300% 300%";
+            button.style.backgroundRepeat = "no-repeat";
+
+            // Calculate original image position
+            const originalIndex = tile - 1;
+
+            const row = Math.floor(originalIndex / SIZE);
+            const col = originalIndex % SIZE;
+
+            button.style.backgroundPosition =
+                `${col * 50}% ${row * 50}%`;
+
+            button.setAttribute(
+                "aria-label",
+                `Puzzle piece ${tile}`
+            );
+
+            button.addEventListener("click", () => {
+                moveTile(index);
+            });
         }
 
         board.appendChild(button);
