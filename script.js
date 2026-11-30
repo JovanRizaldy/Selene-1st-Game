@@ -228,7 +228,7 @@ function checkWin() {
 
 // Preview button
 previewButton.addEventListener("click", () => {
-    alert("DIHHHHH ENAK AJA MAU CURANG, NO NO YA ADIK...");
+    alert("IHHHHHHH GABOLEH CAPEK, AKU LAMALOH BIKINNYA 😭");
 });
 
 // Shuffle button
