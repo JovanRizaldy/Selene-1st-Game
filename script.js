@@ -122,10 +122,10 @@ function moveTile(index) {
 
         setTimeout(() => {
             alert(
-                "You did it! 💗\n\n" +
-                "Congratulations, sweetheart!\n" +
-                "You solved the puzzle in " + moves +
-                " moves and " + formatTime(seconds) + "!"
+                "Omedettoooo!!!!\n\n" +
+                "Ternyata bojoku pinter ehek ❤️\n" +
+                "Keren amat bisa kelarin dalam " + moves +
+                " gerakan dan " + formatTime(seconds) + "!"
             );
         }, 200);
     }
@@ -228,7 +228,7 @@ function checkWin() {
 
 // Preview button
 previewButton.addEventListener("click", () => {
-    alert("Your special photo preview is coming soon! 💗");
+    alert("DIHHHHH ENAK AJA MAU CURANG, NO NO YA ADIK...");
 });
 
 // Shuffle button
