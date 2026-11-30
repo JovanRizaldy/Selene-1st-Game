@@ -124,8 +124,8 @@ function moveTile(index) {
             alert(
                 "Omedettoooo!!!!\n\n" +
                 "Ternyata bojoku pinter ehek ❤️\n" +
-                "Keren amat bisa kelarin dalam " + moves +
-                " gerakan dan " + formatTime(seconds) + "!"
+                "Keren bangettttt bisa kelarin dalam " + moves +
+                " gerakan dan " + formatTime(seconds) + "!!!!!🔥"
             );
         }, 200);
     }
