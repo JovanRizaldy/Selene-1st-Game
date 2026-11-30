@@ -123,8 +123,8 @@ function moveTile(index) {
         setTimeout(() => {
             alert(
                 "Omedettoooo!!!!\n\n" +
-                "Ternyata bojoku pinter ehek ❤️\n" +
-                "Keren bangettttt bojoku bisa kelarin dalam " + moves +
+                "Ternyata putrinya Om Yon pinter ehek ❤️\n" +
+                "Keren bangettttt honey bisa kelarin dalam " + moves +
                 " gerakan dan " + formatTime(seconds) + "!!!!!🔥"
             );
         }, 200);
