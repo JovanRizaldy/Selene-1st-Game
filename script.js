@@ -186,12 +186,10 @@ function moveTile(index) {
         [tiles[emptyIndex], tiles[index]];
 
     moves++;
-
     updateMoves();
 
     // Start animation
     isAnimating = true;
-
     renderBoard(true);
 
     // Finish animation
@@ -199,41 +197,21 @@ function moveTile(index) {
 
         isAnimating = false;
 
+        // Check if puzzle is solved
         if (checkWin()) {
             stopTimer();
 
-            // Keep your existing personalized
-            // victory message here!
-            showWinMessage();
+            setTimeout(() => {
+                alert(
+                    "Omedettoooo!!!!\n\n" +
+                    "Ternyata putrinya Om Yon pinter ehek ❤️\n" +
+                    "Keren bangettttt honey bisa kelarin dalam " + moves +
+                    " gerakan dan " + formatTime(seconds) + "!!!!!🔥"
+                );
+            }, 250);
         }
 
     }, ANIMATION_DURATION + 30);
-}
-
-    // Swap tiles
-    [tiles[index], tiles[emptyIndex]] =
-        [tiles[emptyIndex], tiles[index]];
-
-    moves++;
-
-    updateMoves();
-
-    // Render updated board
-    renderBoard();
-
-    // Check if puzzle is solved
-    if (checkWin()) {
-        stopTimer();
-
-        setTimeout(() => {
-            alert(
-                "Omedettoooo!!!!\n\n" +
-                "Ternyata putrinya Om Yon pinter ehek ❤️\n" +
-                "Keren bangettttt honey bisa kelarin dalam " + moves +
-                " gerakan dan " + formatTime(seconds) + "!!!!!🔥"
-            );
-        }, 250);
-    }
 }
 
 // Shuffle puzzle using valid moves
